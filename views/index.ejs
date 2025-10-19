@@ -1,0 +1,19 @@
+<h2>Temas</h2>
+<ul>
+    <% topics.forEach(topic => { %>
+    <li>
+        <strong><%= topic.title %></strong> (Votos: <%= topic.votes %>)
+        <form action="/topics/<%= topic.id %>?_method=DELETE" method="POST" style="display:inline;">
+        <button type="submit">Eliminar</button>
+        </form>
+        <form action="/topics/<%= topic.id %>?_method=PUT" method="POST" style="display:inline;">
+        <input type="text" name="title" value="<%= topic.title %>">
+        <button type="submit">Editar</button>
+        </form>
+        <form action="/topics/<%= topic.id %>/vote" method="POST" style="display:inline;">
+        <button type="submit">👍 Votar</button>
+        </form>
+        <a href="/topics/<%= topic.id %>/links">Ver enlaces</a>
+    </li>
+    <% }) %>
+</ul>
